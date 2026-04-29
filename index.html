@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drug Discovery Pipeline | OpenFold2</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://unpkg.com/ngl@latest/dist/ngl.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="logo">&#x1F9EC;</span>
+            <span>Drug Discovery Pipeline</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="/" class="active">Dashboard</a></li>
+            <li><a href="/pipeline">Pipeline</a></li>
+            <li><a href="/results">Results</a></li>
+            <li><a href="/about">About</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>AI-Powered Drug Discovery</h1>
+            <p>Predict protein structures and design new drugs using NVIDIA OpenFold2</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-value">4</span>
+                    <span class="stat-label">Pipeline Steps</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">5</span>
+                    <span class="stat-label">Use Cases</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">AI</span>
+                    <span class="stat-label">Powered</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Start Section -->
+        <section class="quick-start">
+            <h2>Quick Start</h2>
+            <div class="card-grid">
+                <!-- Disease Selection Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>1. Select Disease Target</h3>
+                    </div>
+                    <div class="card-body">
+                        <select id="disease-select" class="form-select">
+                            <option value="">-- Select Disease --</option>
+                            <option value="cancer">Cancer (Oncology)</option>
+                            <option value="viral">Viral Infections</option>
+                            <option value="bacterial">Bacterial Infections</option>
+                            <option value="metabolic">Metabolic Disorders</option>
+                            <option value="neurological">Neurological</option>
+                        </select>
+                        <div id="disease-info" class="info-box hidden"></div>
+                    </div>
+                </div>
+
+                <!-- Protein Selection Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>2. Choose Protein Target</h3>
+                    </div>
+                    <div class="card-body">
+                        <select id="protein-select" class="form-select" disabled>
+                            <option value="">-- Select Protein --</option>
+                        </select>
+                        <div id="protein-info" class="info-box hidden"></div>
+                    </div>
+                </div>
+
+                <!-- Action Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>3. Run Pipeline</h3>
+                    </div>
+                    <div class="card-body">
+                        <button id="run-pipeline-btn" class="btn btn-primary btn-large" disabled>
+                            Run Full Pipeline
+                        </button>
+                        <p class="help-text">Predicts structure, finds binding sites, and designs drugs</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Custom Sequence Section -->
+        <section class="custom-input">
+            <h2>Or Enter Custom Sequence</h2>
+            <div class="card">
+                <div class="card-body">
+                    <label for="custom-sequence">Amino Acid Sequence (max 1000 characters)</label>
+                    <textarea id="custom-sequence" class="form-textarea"
+                              placeholder="Enter protein sequence (e.g., MKFLKFSLLTAVLLSVVFAFSSCGDD...)"
+                              rows="4"></textarea>
+                    <div class="sequence-info">
+                        <span id="sequence-length">0</span> / 1000 amino acids
+                    </div>
+                    <button id="validate-sequence-btn" class="btn btn-secondary">
+                        Validate & Run
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Use Cases Section -->
+        <section class="use-cases">
+            <h2>Real-World Applications</h2>
+            <div class="use-case-grid">
+                <div class="use-case-card" data-use-case="cancer">
+                    <div class="use-case-icon">&#x1F9EC;</div>
+                    <h3>Cancer Drug Discovery</h3>
+                    <p>Design targeted therapies for mutant proteins like EGFR and BRAF</p>
+                    <ul class="use-case-examples">
+                        <li>Tyrosine kinase inhibitors</li>
+                        <li>Targeted cancer therapy</li>
+                        <li>Personalized medicine</li>
+                    </ul>
+                </div>
+                <div class="use-case-card" data-use-case="viral">
+                    <div class="use-case-icon">&#x1F9A0;</div>
+                    <h3>Antiviral Development</h3>
+                    <p>Create drugs to combat viral infections like COVID-19</p>
+                    <ul class="use-case-examples">
+                        <li>Protease inhibitors</li>
+                        <li>Entry blockers</li>
+                        <li>Polymerase inhibitors</li>
+                    </ul>
+                </div>
+                <div class="use-case-card" data-use-case="metabolic">
+                    <div class="use-case-icon">&#x1F48A;</div>
+                    <h3>Metabolic Diseases</h3>
+                    <p>Develop treatments for diabetes and metabolic disorders</p>
+                    <ul class="use-case-examples">
+                        <li>Insulin sensitizers</li>
+                        <li>GLP-1 agonists</li>
+                        <li>Enzyme modulators</li>
+                    </ul>
+                </div>
+                <div class="use-case-card" data-use-case="rare">
+                    <div class="use-case-icon">&#x1F52C;</div>
+                    <h3>Rare Disease Research</h3>
+                    <p>Accelerate drug discovery for orphan diseases</p>
+                    <ul class="use-case-examples">
+                        <li>Enzyme replacement</li>
+                        <li>Protein stabilizers</li>
+                        <li>Gene therapy targets</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pipeline Overview -->
+        <section class="pipeline-overview">
+            <h2>How It Works</h2>
+            <div class="pipeline-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Target Selection</h3>
+                    <p>Choose a disease-related protein target based on biological understanding</p>
+                </div>
+                <div class="step-arrow">&rarr;</div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Structure Prediction</h3>
+                    <p>OpenFold2 AI predicts the 3D structure from amino acid sequence</p>
+                </div>
+                <div class="step-arrow">&rarr;</div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Binding Site ID</h3>
+                    <p>Algorithm identifies pockets where drugs can bind</p>
+                </div>
+                <div class="step-arrow">&rarr;</div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Drug Design</h3>
+                    <p>Generate and score potential drug candidates</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Loading Modal -->
+    <div id="loading-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="loader"></div>
+            <h3>Running Pipeline...</h3>
+            <p id="loading-status">Initializing...</p>
+        </div>
+    </div>
+
+    <!-- Results Modal -->
+    <div id="results-modal" class="modal hidden">
+        <div class="modal-content modal-large">
+            <button class="modal-close" onclick="closeResultsModal()">&times;</button>
+            <h2>Pipeline Results</h2>
+            <div id="results-content"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Drug Discovery Pipeline | Powered by NVIDIA OpenFold2 | College Project 2024</p>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

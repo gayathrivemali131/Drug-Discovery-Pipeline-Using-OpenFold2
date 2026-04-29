@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Drug Discovery Pipeline</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="logo">&#x1F9EC;</span>
+            <span>Drug Discovery Pipeline</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="/">Dashboard</a></li>
+            <li><a href="/pipeline">Pipeline</a></li>
+            <li><a href="/results">Results</a></li>
+            <li><a href="/about" class="active">About</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <h1>About This Project</h1>
+        <p class="subtitle">Understanding AI-powered drug discovery</p>
+
+        <!-- Project Overview -->
+        <section class="about-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2>College Project: AI-Powered Drug Discovery</h2>
+                </div>
+                <div class="card-body">
+                    <p>
+                        This project demonstrates how artificial intelligence can revolutionize
+                        the drug discovery process. By using NVIDIA's OpenFold2 API, we can predict
+                        protein structures and design new drug candidates computationally.
+                    </p>
+                    <h3>Why This Matters</h3>
+                    <ul>
+                        <li><strong>Traditional drug discovery:</strong> 10-15 years, $1-2 billion cost</li>
+                        <li><strong>AI-assisted discovery:</strong> Potentially 3-5 years, significantly reduced cost</li>
+                        <li><strong>Impact:</strong> Faster treatments for diseases, more affordable medicines</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technology Section -->
+        <section class="about-section">
+            <h2>Technology Stack</h2>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <h3>NVIDIA OpenFold2</h3>
+                    <p>PyTorch implementation of AlphaFold2 for protein structure prediction</p>
+                    <ul>
+                        <li>Predicts 3D structure from sequence</li>
+                        <li>Matches AlphaFold2 accuracy</li>
+                        <li>Available via NIM API</li>
+                    </ul>
+                </div>
+                <div class="tech-card">
+                    <h3>Python + Flask</h3>
+                    <p>Backend framework for API and web application</p>
+                    <ul>
+                        <li>RESTful API endpoints</li>
+                        <li>Pipeline orchestration</li>
+                        <li>Data processing</li>
+                    </ul>
+                </div>
+                <div class="tech-card">
+                    <h3>NGL Viewer</h3>
+                    <p>Web-based molecular visualization</p>
+                    <ul>
+                        <li>Interactive 3D rendering</li>
+                        <li>Multiple representations</li>
+                        <li>Binding site highlighting</li>
+                    </ul>
+                </div>
+                <div class="tech-card">
+                    <h3>Bioinformatics</h3>
+                    <p>Scientific computing libraries</p>
+                    <ul>
+                        <li>BioPython for sequence handling</li>
+                        <li>PDB format parsing</li>
+                        <li>Structure analysis</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pipeline Explanation -->
+        <section class="about-section">
+            <h2>How the Pipeline Works</h2>
+
+            <div class="explanation-card">
+                <h3>Step 1: Target Selection</h3>
+                <p>
+                    Every drug needs a target - usually a protein involved in a disease.
+                    For example, in cancer, we might target proteins that cause uncontrolled
+                    cell growth like EGFR (Epidermal Growth Factor Receptor).
+                </p>
+                <div class="example-box">
+                    <strong>Example:</strong> EGFR is overactive in many lung cancers.
+                    By designing drugs that block EGFR, we can stop cancer cell growth.
+                </div>
+            </div>
+
+            <div class="explanation-card">
+                <h3>Step 2: Structure Prediction (OpenFold2)</h3>
+                <p>
+                    Proteins are made of amino acids arranged in a specific sequence.
+                    This sequence folds into a unique 3D structure. OpenFold2 uses deep
+                    learning to predict this 3D structure from the amino acid sequence.
+                </p>
+                <div class="example-box">
+                    <strong>How it works:</strong>
+                    <ol>
+                        <li>Input the amino acid sequence (e.g., "MKFLKFSLLT...")</li>
+                        <li>AI model analyzes sequence patterns</li>
+                        <li>Predicts atomic coordinates for each atom</li>
+                        <li>Output: Complete 3D structure in PDB format</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="explanation-card">
+                <h3>Step 3: Binding Site Detection</h3>
+                <p>
+                    Once we have the structure, we look for "pockets" - cavities on the
+                    protein surface where drug molecules could fit and bind. These are
+                    potential drug binding sites.
+                </p>
+                <div class="example-box">
+                    <strong>Types of binding sites:</strong>
+                    <ul>
+                        <li><strong>Active site:</strong> Where the protein does its job (like ATP binding in kinases)</li>
+                        <li><strong>Allosteric site:</strong> Away from active site, modulates function</li>
+                        <li><strong>Protein-protein interface:</strong> Where proteins interact</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="explanation-card">
+                <h3>Step 4: Drug Candidate Design</h3>
+                <p>
+                    With binding sites identified, we can design or screen molecules
+                    that could fit into these pockets. We consider drug-likeness
+                    (Lipinski's Rule of Five) and predicted binding strength.
+                </p>
+                <div class="example-box">
+                    <strong>Drug-likeness criteria:</strong>
+                    <ul>
+                        <li>Molecular weight &lt; 500 Da</li>
+                        <li>LogP (lipophilicity) &lt; 5</li>
+                        <li>H-bond donors &lt; 5</li>
+                        <li>H-bond acceptors &lt; 10</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Real World Applications -->
+        <section class="about-section">
+            <h2>Real-World Applications</h2>
+
+            <div class="application-grid">
+                <div class="application-card">
+                    <h3>Cancer Treatment</h3>
+                    <p>
+                        Structure-based drug design has led to breakthrough cancer treatments.
+                        Drugs like Imatinib (Gleevec) and Erlotinib (Tarceva) were designed
+                        using protein structure information.
+                    </p>
+                    <p><strong>Success story:</strong> Imatinib transformed CML from a fatal
+                    disease to a manageable condition, with 95% five-year survival rate.</p>
+                </div>
+
+                <div class="application-card">
+                    <h3>COVID-19 Response</h3>
+                    <p>
+                        AI structure prediction accelerated COVID-19 drug development.
+                        Paxlovid was developed using structure-based design targeting the
+                        viral main protease.
+                    </p>
+                    <p><strong>Impact:</strong> Drug development timeline reduced from
+                    typical 5+ years to under 2 years.</p>
+                </div>
+
+                <div class="application-card">
+                    <h3>Rare Disease Research</h3>
+                    <p>
+                        AI-powered structure prediction makes it economically viable to
+                        study proteins for rare diseases that wouldn't attract traditional
+                        pharmaceutical investment.
+                    </p>
+                    <p><strong>Potential:</strong> Affordable drug discovery for the
+                    7000+ rare diseases affecting 400 million people worldwide.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- References -->
+        <section class="about-section">
+            <h2>References & Resources</h2>
+            <div class="card">
+                <div class="card-body">
+                    <h4>Key Papers</h4>
+                    <ul>
+                        <li>Jumper et al. (2021). "Highly accurate protein structure prediction with AlphaFold." Nature.</li>
+                        <li>Ahdritz et al. (2022). "OpenFold: Retraining AlphaFold2 yields new insights." bioRxiv.</li>
+                    </ul>
+
+                    <h4>Online Resources</h4>
+                    <ul>
+                        <li><a href="https://build.nvidia.com/openfold/openfold2" target="_blank">NVIDIA OpenFold2 NIM</a></li>
+                        <li><a href="https://www.rcsb.org/" target="_blank">Protein Data Bank (PDB)</a></li>
+                        <li><a href="https://www.uniprot.org/" target="_blank">UniProt - Protein Database</a></li>
+                    </ul>
+
+                    <h4>Tools Used</h4>
+                    <ul>
+                        <li>Python 3.x with Flask web framework</li>
+                        <li>NGL Viewer for molecular visualization</li>
+                        <li>BioPython for bioinformatics</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Credits -->
+        <section class="about-section">
+            <h2>Credits</h2>
+            <div class="card">
+                <div class="card-body center-text">
+                    <p><strong>College Project 2024</strong></p>
+                    <p>Built using NVIDIA OpenFold2 API</p>
+                    <p>Special thanks to OpenFold Consortium and AlQuraishi Laboratory</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Drug Discovery Pipeline | Powered by NVIDIA OpenFold2 | College Project 2024</p>
+    </footer>
+</body>
+</html>

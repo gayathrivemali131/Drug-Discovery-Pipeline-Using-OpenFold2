@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pipeline Visualization | Drug Discovery</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://unpkg.com/ngl@latest/dist/ngl.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="logo">&#x1F9EC;</span>
+            <span>Drug Discovery Pipeline</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="/">Dashboard</a></li>
+            <li><a href="/pipeline" class="active">Pipeline</a></li>
+            <li><a href="/results">Results</a></li>
+            <li><a href="/about">About</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <h1>Pipeline Visualization</h1>
+        <p class="subtitle">Step-by-step drug discovery process</p>
+
+        <!-- Pipeline Flow Diagram -->
+        <section class="pipeline-diagram">
+            <div class="pipeline-flow">
+                <div class="pipeline-node" id="node-input">
+                    <div class="node-header">INPUT</div>
+                    <div class="node-content">
+                        <h4>Protein Sequence</h4>
+                        <pre id="input-sequence" class="sequence-display">No sequence loaded</pre>
+                    </div>
+                    <div class="node-status pending">Pending</div>
+                </div>
+
+                <div class="pipeline-connector">
+                    <div class="connector-line"></div>
+                    <div class="connector-arrow">&#x25B6;</div>
+                </div>
+
+                <div class="pipeline-node" id="node-structure">
+                    <div class="node-header">STEP 1</div>
+                    <div class="node-content">
+                        <h4>Structure Prediction</h4>
+                        <p>OpenFold2 AI Model</p>
+                        <div id="structure-viewer" class="mini-viewer">
+                            <p class="placeholder">3D structure will appear here</p>
+                        </div>
+                    </div>
+                    <div class="node-status pending">Pending</div>
+                </div>
+
+                <div class="pipeline-connector">
+                    <div class="connector-line"></div>
+                    <div class="connector-arrow">&#x25B6;</div>
+                </div>
+
+                <div class="pipeline-node" id="node-binding">
+                    <div class="node-header">STEP 2</div>
+                    <div class="node-content">
+                        <h4>Binding Site Detection</h4>
+                        <div id="binding-results">
+                            <p class="placeholder">Binding sites will be listed here</p>
+                        </div>
+                    </div>
+                    <div class="node-status pending">Pending</div>
+                </div>
+
+                <div class="pipeline-connector">
+                    <div class="connector-line"></div>
+                    <div class="connector-arrow">&#x25B6;</div>
+                </div>
+
+                <div class="pipeline-node" id="node-design">
+                    <div class="node-header">STEP 3</div>
+                    <div class="node-content">
+                        <h4>Drug Candidate Design</h4>
+                        <div id="drug-candidates">
+                            <p class="placeholder">Drug candidates will appear here</p>
+                        </div>
+                    </div>
+                    <div class="node-status pending">Pending</div>
+                </div>
+
+                <div class="pipeline-connector">
+                    <div class="connector-line"></div>
+                    <div class="connector-arrow">&#x25B6;</div>
+                </div>
+
+                <div class="pipeline-node" id="node-output">
+                    <div class="node-header">OUTPUT</div>
+                    <div class="node-content">
+                        <h4>Final Results</h4>
+                        <div id="final-results">
+                            <p class="placeholder">Complete analysis</p>
+                        </div>
+                    </div>
+                    <div class="node-status pending">Pending</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Control Panel -->
+        <section class="control-panel">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Pipeline Control</h3>
+                </div>
+                <div class="card-body">
+                    <div class="control-row">
+                        <select id="pipeline-protein" class="form-select">
+                            <option value="">-- Select Protein --</option>
+                            <option value="EGFR">EGFR (Cancer)</option>
+                            <option value="ACE2">ACE2 (Viral)</option>
+                            <option value="BRAF">BRAF (Cancer)</option>
+                            <option value="INSULIN_RECEPTOR">Insulin Receptor (Metabolic)</option>
+                        </select>
+                        <button id="start-pipeline-btn" class="btn btn-primary">
+                            Start Pipeline
+                        </button>
+                        <button id="reset-pipeline-btn" class="btn btn-secondary">
+                            Reset
+                        </button>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div id="pipeline-progress" class="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <span id="progress-text">0%</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3D Structure Viewer -->
+        <section class="structure-section">
+            <h2>3D Structure Viewer</h2>
+            <div class="viewer-container">
+                <div id="main-viewer" class="structure-viewer">
+                    <p class="viewer-placeholder">Run the pipeline to visualize protein structure</p>
+                </div>
+                <div class="viewer-controls">
+                    <h4>View Options</h4>
+                    <button class="btn btn-small" onclick="setRepresentation('cartoon')">Cartoon</button>
+                    <button class="btn btn-small" onclick="setRepresentation('surface')">Surface</button>
+                    <button class="btn btn-small" onclick="setRepresentation('ball+stick')">Ball+Stick</button>
+                    <button class="btn btn-small" onclick="setRepresentation('ribbon')">Ribbon</button>
+                    <hr>
+                    <h4>Color Scheme</h4>
+                    <button class="btn btn-small" onclick="setColorScheme('chainid')">By Chain</button>
+                    <button class="btn btn-small" onclick="setColorScheme('residueindex')">Rainbow</button>
+                    <button class="btn btn-small" onclick="setColorScheme('element')">By Element</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Results -->
+        <section class="detailed-results">
+            <h2>Detailed Analysis</h2>
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="structure">Structure</button>
+                <button class="tab-btn" data-tab="binding">Binding Sites</button>
+                <button class="tab-btn" data-tab="drugs">Drug Candidates</button>
+                <button class="tab-btn" data-tab="export">Export</button>
+            </div>
+            <div class="tab-content">
+                <div id="tab-structure" class="tab-panel active">
+                    <div class="metrics-grid" id="structure-metrics">
+                        <div class="metric-card">
+                            <span class="metric-value">-</span>
+                            <span class="metric-label">Sequence Length</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-value">-</span>
+                            <span class="metric-label">Total Atoms</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-value">-</span>
+                            <span class="metric-label">Confidence Score</span>
+                        </div>
+                    </div>
+                </div>
+                <div id="tab-binding" class="tab-panel hidden">
+                    <table class="data-table" id="binding-table">
+                        <thead>
+                            <tr>
+                                <th>Site ID</th>
+                                <th>Type</th>
+                                <th>Druggability</th>
+                                <th>Suggested Drugs</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="4">No data available</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div id="tab-drugs" class="tab-panel hidden">
+                    <table class="data-table" id="drugs-table">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Candidate</th>
+                                <th>Score</th>
+                                <th>Lipinski</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="5">No data available</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div id="tab-export" class="tab-panel hidden">
+                    <div class="export-options">
+                        <button class="btn btn-secondary" id="export-pdb">
+                            Download PDB Structure
+                        </button>
+                        <button class="btn btn-secondary" id="export-json">
+                            Download Full Report (JSON)
+                        </button>
+                        <button class="btn btn-secondary" id="export-summary">
+                            Download Summary (TXT)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Drug Discovery Pipeline | Powered by NVIDIA OpenFold2 | College Project 2024</p>
+    </footer>
+
+    <script src="/static/js/pipeline.js"></script>
+</body>
+</html>

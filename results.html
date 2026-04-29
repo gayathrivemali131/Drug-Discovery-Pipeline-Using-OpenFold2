@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results | Drug Discovery Pipeline</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="logo">&#x1F9EC;</span>
+            <span>Drug Discovery Pipeline</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="/">Dashboard</a></li>
+            <li><a href="/pipeline">Pipeline</a></li>
+            <li><a href="/results" class="active">Results</a></li>
+            <li><a href="/about">About</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <h1>Analysis Results</h1>
+        <p class="subtitle">View and compare drug discovery pipeline results</p>
+
+        <!-- Jobs List -->
+        <section class="jobs-section">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Recent Jobs</h3>
+                    <button class="btn btn-small" onclick="refreshJobs()">Refresh</button>
+                </div>
+                <div class="card-body">
+                    <table class="data-table" id="jobs-table">
+                        <thead>
+                            <tr>
+                                <th>Job ID</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="jobs-tbody">
+                            <tr>
+                                <td colspan="4">No jobs found. Run the pipeline to see results.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Result Details -->
+        <section class="result-details hidden" id="result-details">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Job Details: <span id="detail-job-id"></span></h3>
+                </div>
+                <div class="card-body">
+                    <div id="result-content">
+                        <!-- Results will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sample Results Demo -->
+        <section class="demo-section">
+            <h2>Sample Results (Demo)</h2>
+            <p>These are example results showing what the pipeline produces</p>
+
+            <div class="demo-grid">
+                <!-- EGFR Example -->
+                <div class="demo-card">
+                    <h3>EGFR (Cancer Target)</h3>
+                    <div class="demo-content">
+                        <h4>Structure Prediction</h4>
+                        <ul>
+                            <li>Sequence: 1210 amino acids</li>
+                            <li>Predicted structure: Complete</li>
+                            <li>Confidence: High (pLDDT > 80)</li>
+                        </ul>
+
+                        <h4>Binding Sites Found</h4>
+                        <ul>
+                            <li><strong>ATP Binding Pocket:</strong> High druggability</li>
+                            <li><strong>Allosteric Site:</strong> Medium druggability</li>
+                        </ul>
+
+                        <h4>Top Drug Candidates</h4>
+                        <table class="mini-table">
+                            <tr>
+                                <td>#1</td>
+                                <td>Pyrimidine Kinase Inhibitor</td>
+                                <td>Score: 87.5</td>
+                            </tr>
+                            <tr>
+                                <td>#2</td>
+                                <td>Quinazoline Derivative</td>
+                                <td>Score: 82.3</td>
+                            </tr>
+                        </table>
+
+                        <h4>Similar Approved Drugs</h4>
+                        <p>Erlotinib (Tarceva), Gefitinib (Iressa)</p>
+                    </div>
+                </div>
+
+                <!-- ACE2 Example -->
+                <div class="demo-card">
+                    <h3>ACE2 (COVID-19 Target)</h3>
+                    <div class="demo-content">
+                        <h4>Structure Prediction</h4>
+                        <ul>
+                            <li>Sequence: 805 amino acids</li>
+                            <li>Predicted structure: Complete</li>
+                            <li>Confidence: High (pLDDT > 85)</li>
+                        </ul>
+
+                        <h4>Binding Sites Found</h4>
+                        <ul>
+                            <li><strong>Spike Interaction Site:</strong> Medium druggability</li>
+                            <li><strong>Catalytic Domain:</strong> High druggability</li>
+                        </ul>
+
+                        <h4>Top Drug Candidates</h4>
+                        <table class="mini-table">
+                            <tr>
+                                <td>#1</td>
+                                <td>Peptide Blocker</td>
+                                <td>Score: 79.2</td>
+                            </tr>
+                            <tr>
+                                <td>#2</td>
+                                <td>Small Molecule Entry Inhibitor</td>
+                                <td>Score: 75.8</td>
+                            </tr>
+                        </table>
+
+                        <h4>Research Applications</h4>
+                        <p>COVID-19 therapeutics, ACE2 modulators</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Compare Results -->
+        <section class="compare-section">
+            <h2>Compare Results</h2>
+            <div class="card">
+                <div class="card-body">
+                    <div class="compare-controls">
+                        <select id="compare-job-1" class="form-select">
+                            <option value="">Select first result</option>
+                        </select>
+                        <span class="vs">VS</span>
+                        <select id="compare-job-2" class="form-select">
+                            <option value="">Select second result</option>
+                        </select>
+                        <button class="btn btn-primary" onclick="compareResults()">Compare</button>
+                    </div>
+                    <div id="comparison-results" class="hidden">
+                        <!-- Comparison will be shown here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Drug Discovery Pipeline | Powered by NVIDIA OpenFold2 | College Project 2024</p>
+    </footer>
+
+    <script>
+        // Fetch and display jobs
+        async function refreshJobs() {
+            try {
+                const response = await fetch('/api/jobs');
+                const data = await response.json();
+
+                const tbody = document.getElementById('jobs-tbody');
+
+                if (data.jobs && data.jobs.length > 0) {
+                    tbody.innerHTML = data.jobs.map(job => `
+                        <tr>
+                            <td>${job.job_id}</td>
+                            <td>${job.type}</td>
+                            <td><span class="status-badge ${job.status}">${job.status}</span></td>
+                            <td>
+                                <button class="btn btn-small" onclick="viewJob('${job.job_id}')">View</button>
+                            </td>
+                        </tr>
+                    `).join('');
+
+                    // Update compare dropdowns
+                    const select1 = document.getElementById('compare-job-1');
+                    const select2 = document.getElementById('compare-job-2');
+                    const options = data.jobs.map(job =>
+                        `<option value="${job.job_id}">${job.job_id} (${job.type})</option>`
+                    ).join('');
+                    select1.innerHTML = '<option value="">Select first result</option>' + options;
+                    select2.innerHTML = '<option value="">Select second result</option>' + options;
+                } else {
+                    tbody.innerHTML = '<tr><td colspan="4">No jobs found. Run the pipeline to see results.</td></tr>';
+                }
+            } catch (error) {
+                console.error('Error fetching jobs:', error);
+            }
+        }
+
+        async function viewJob(jobId) {
+            try {
+                const response = await fetch(`/api/status/${jobId}`);
+                const data = await response.json();
+
+                const detailsSection = document.getElementById('result-details');
+                const jobIdSpan = document.getElementById('detail-job-id');
+                const content = document.getElementById('result-content');
+
+                jobIdSpan.textContent = jobId;
+                content.innerHTML = `<pre>${JSON.stringify(data.result, null, 2)}</pre>`;
+                detailsSection.classList.remove('hidden');
+            } catch (error) {
+                console.error('Error fetching job:', error);
+            }
+        }
+
+        function compareResults() {
+            const job1 = document.getElementById('compare-job-1').value;
+            const job2 = document.getElementById('compare-job-2').value;
+
+            if (!job1 || !job2) {
+                alert('Please select two results to compare');
+                return;
+            }
+
+            // Would implement actual comparison here
+            const results = document.getElementById('comparison-results');
+            results.innerHTML = '<p>Comparison feature coming soon...</p>';
+            results.classList.remove('hidden');
+        }
+
+        // Load jobs on page load
+        refreshJobs();
+    </script>
+</body>
+</html>
